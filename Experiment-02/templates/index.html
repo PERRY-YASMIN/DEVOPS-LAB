@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flask-Student-App</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 40px;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #263238;
+        }
+
+        h1 {
+            color: #315c83;
+            margin-bottom: 24px;
+        }
+        h4 {
+            color: #315c83;
+            margin-bottom: 24px;
+        }
+
+        form {
+            width: 320px;
+            padding: 20px;
+            margin-bottom: 24px;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        input {
+            width: 180px;
+            padding: 6px;
+            border: 1px solid #bdc7d1;
+            border-radius: 4px;
+        }
+
+        button {
+            padding: 8px 16px;
+            border: 0;
+            border-radius: 4px;
+            background: #315c83;
+            color: #ffffff;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            max-width: 700px;
+            border-collapse: collapse;
+            background: #ffffff;
+        }
+
+        th,
+        td {
+            padding: 10px;
+            border: 1px solid #d7dde4;
+            text-align: left;
+        }
+
+        th {
+            background: #e8eef5;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <h1>Welcome to the Flask-Student-App</h1>
+        <h4>By SHAIK YASMIN - URK24CS1044</h4>
+    </div>
+    <form action="addStudent" method="POST">
+        <label>Name:</label>
+        <input type ="text" name="name"><br><br>
+        <label>Regno:</label>
+        <input type ="text" name="regno"><br><br>
+        <label>CGPA</label>
+        <input type ="text" name="cgpa"><br><br>
+        <button>Submit</button><br><br>
+    </form>
+    <table border='1'>
+        <tr>
+            <th>Name</th><th>RegNo</th><th>CGPA</th><th>Action</th>
+        </tr>
+        {% for student in students %}
+        <tr>
+            <td>{{student.name}}</td>
+            <td>{{student.regno}}</td>
+            <td>{{student.cgpa}}</td>
+            <td><a href="/delete/{{student.name}}">❌</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
